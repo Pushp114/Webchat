@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clear Token - Quick Fix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        .danger {
+            background: #f44336;
+        }
+        .danger:hover {
+            background: #da190b;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Token Fix Tool</h1>
+        <p>This will clear your invalid token and reload the page.</p>
+        
+        <button onclick="clearToken()">Clear Token & Reload</button>
+        <button onclick="clearAll()" class="danger">Clear All Data</button>
+        
+        <div id="status"></div>
+    </div>
+
+    <script>
+        function showStatus(message, isSuccess = true) {
+            const status = document.getElementById('status');
+            status.className = 'status ' + (isSuccess ? 'success' : 'error');
+            status.textContent = message;
+        }
+
+        function clearToken() {
+            try {
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                showStatus('✅ Token cleared! Reloading page...', true);
+                setTimeout(() => {
+                    window.location.href = '/login';
+                }, 1000);
+            } catch (e) {
+                showStatus('❌ Error: ' + e.message, false);
+            }
+        }
+
+        function clearAll() {
+            if (confirm('Are you sure you want to clear ALL localStorage data?')) {
+                try {
+                    localStorage.clear();
+                    showStatus('✅ All data cleared! Reloading page...', true);
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 1000);
+                } catch (e) {
+                    showStatus('❌ Error: ' + e.message, false);
+                }
+            }
+        }
+
+        // Check current token status
+        window.onload = () => {
+            const token = localStorage.getItem('token');
+            if (token) {
+                const parts = token.split('.');
+                if (parts.length !== 3) {
+                    showStatus('⚠️ Invalid token format detected. Click "Clear Token" to fix.', false);
+                } else {
+                    showStatus('Token exists (format looks valid)', true);
+                }
+            } else {
+                showStatus('No token found. You can log in now.', true);
+            }
+        };
+    </script>
+</body>
+</html>
+
+
+
+
+

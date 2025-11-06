@@ -1,0 +1,24 @@
+{
+  "name": "e2e-encrypted-chat",
+  "version": "1.0.0",
+  "description": "End-to-End Encrypted Chat Application",
+  "scripts": {
+    "install-all": "cd server && npm install && cd ../client && npm install",
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "start": "cd server && npm start"
+  },
+  "keywords": [
+    "chat",
+    "encryption",
+    "e2e",
+    "mern"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "flat-color-icons": "^1.1.0",
+    "react-icons": "^5.5.0"
+  }
+}
+
+
